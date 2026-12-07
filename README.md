@@ -60,13 +60,15 @@ claude plugin update voice-reply@mg1986jp
 - **version**：各プラグインのリポジトリの `.claude-plugin/plugin.json` にだけ書き、一覧には書きません。版を上げるときも、このリポジトリは触りません（両方に書くと `plugin.json` の版が使われ、`claude plugin validate` が警告を出します）
 - **名前**：プラグインの名前は `claude-` で始めません（`claude plugin validate` がエラーにする、予約の名前です）。一覧の `name` は、プラグインの `plugin.json` の `name` と同じにします
 - **説明の文**：一覧の `description` には、プラグインの `plugin.json` の `description` と同じ文を書きます。入れる前の一覧の画面には、一覧に書いた項目だけが出ます（Claude Code は、ほかのリポジトリの `plugin.json` を、入れるときに初めて読みます）
-- **確かめ**：PR を作る前に、このリポジトリの一番上で次の2つを実行します
+- **確かめ**：PR を作る前に、このリポジトリの一番上で次の3つを実行します
 
   ```bash
   claude plugin validate .
-  git ls-remote https://github.com/mg1986jp/（リポジトリ）.git
+  gh repo view mg1986jp/（リポジトリ） --json visibility --jq .visibility
+  git -c credential.helper= ls-remote --symref https://github.com/mg1986jp/（リポジトリ）.git HEAD
   ```
 
   - 1行目で、エラーがないことを確かめます。`claude plugin validate` は、ほかのリポジトリを読みに行きません
-  - 2行目で、ログインを聞かれずに `HEAD` と `refs/heads/main` が出ることを確かめます。出なければ、`url` の打ち間違いか、リポジトリが公開になっていません
+  - 2行目で、`PUBLIC` と出ることを確かめます。出なければ、公開の一覧には足しません（公開しないプラグインは、非公開の一覧 claude-plugins-private に足します）
+  - 3行目で、ログインを聞かれずに、`HEAD` で終わる行（`ref: refs/heads/（既定のブランチ）` の行と、コミットの番号の行）が出ることを確かめます。ログイン情報を使わずに、`url` に書いた URL で取れることの確かめです（`-c credential.helper=` で、その PC に保存してあるログイン情報を、このコマンドでだけ使わないようにしています）。ログインを聞かれたり、`HEAD` の行が出なかったりしたときは、`url` の打ち間違いです（ログインを聞かれたら、何も入れずに Ctrl+C で止めます）
   - merge したあとに、足したプラグインを一度入れて確かめます
