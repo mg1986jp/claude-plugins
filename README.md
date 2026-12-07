@@ -4,7 +4,7 @@ mg1986jp が作った Claude Code のプラグインの一覧（マーケット�
 
 ## 仕組み
 
-- 一覧は、プラグインの名前と、そのプラグインのリポジトリ（GitHub の `owner/repo`）を並べたものです
+- 一覧は、プラグインの名前と、そのプラグインのリポジトリ（https の URL）を並べたものです
 - プラグインを入れると、Claude Code が、一覧に書いたプラグインのリポジトリを clone します。プラグインの版（`plugin.json` の `version`）、issue、PR、テストは、それぞれのリポジトリにあります
 
 ## 入れ方
@@ -20,7 +20,7 @@ claude plugin install voice-reply@mg1986jp
 - 2行目で、プラグインを入れます。`voice-reply` のところを、下の「プラグインの一覧」の名前に変えると、ほかのプラグインを入れられます
 - Claude Code のセッションの中では、`/plugin marketplace add mg1986jp/claude-plugins` と `/plugin install voice-reply@mg1986jp` を順に実行します
 - **実行結果**：次に起動した Claude Code から、そのプラグインが使えます。起動中のセッションで使うときは、`/reload-plugins` を実行します
-- **うまくいかないとき**：`Failed to clone repository` と `Repository not found` が出るときは、そのプラグインのリポジトリを、その PC から読めていません。一覧の `repo` の打ち間違いか、GitHub につながらないことが考えられます。GitHub につながることを確かめてから、もう一度2行目を実行してください
+- **うまくいかないとき**：`Failed to clone repository` と `Repository not found` が出るときは、そのプラグインのリポジトリを、その PC から読めていません。一覧の `url` の打ち間違いか、GitHub につながらないことが考えられます。GitHub につながることを確かめてから、もう一度2行目を実行してください
 
 ## プラグインの一覧
 

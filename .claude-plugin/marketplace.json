@@ -9,8 +9,8 @@
     {
       "name": "voice-reply",
       "source": {
-        "source": "github",
-        "repo": "mg1986jp/claude-voice-reply"
+        "source": "url",
+        "url": "https://github.com/mg1986jp/claude-voice-reply.git"
       },
       "description": "Claude Code の返事を声で読み上げる（選んだ声の読み上げエンジン（AivisSpeech Engine、VOICEVOX ENGINE）が動いていればその声、なければ OS 標準の声）"
     }
