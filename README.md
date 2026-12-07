@@ -42,16 +42,31 @@ claude plugin update voice-reply@mg1986jp
 - **新しい版が届かないとき**：`is already at the latest version` と出るときは、そのプラグインの `plugin.json` の版が上がっていません。Claude Code は、プラグインの版が変わったときだけ更新します
 - **自動の更新**：公式のもの以外のマーケットプレイスは、初めは自動で更新されません。自動で更新したいときは、Claude Code の `/plugin` の Marketplaces で、`mg1986jp` の自動の更新をオンにします
 
-## 新しいプラグインを足すとき
+## プラグインを一覧に足すときの決まり
 
 - プラグインのリポジトリを作るのとあわせて、このリポジトリの `.claude-plugin/marketplace.json` の `plugins` に1行足す PR を出します。README の「プラグインの一覧」の表にも1行足します
-- 足す行には、`name`（プラグインの `plugin.json` の `name` と同じ）、`source`（`{ "source": "github", "repo": "mg1986jp/（リポジトリ）" }`）、`description`（プラグインの `plugin.json` の `description` と同じ文）を書きます。プラグインのリポジトリは、一番上に `.claude-plugin/plugin.json` を置きます
-- 説明の文は、一覧の側にも書きます。入れる前の一覧の画面には、一覧に書いた項目だけが出ます（Claude Code は、ほかのリポジトリの `plugin.json` を、入れるときに初めて読みます）
-- 版（`version`）は、プラグインの `plugin.json` でだけ上げます。このリポジトリの一覧には版を書かず、版を上げるときもこのリポジトリは触りません（両方に書くと `plugin.json` の版が使われ、`claude plugin validate` が警告を出します）
-- PR を作る前に、このリポジトリの一番上で次を実行し、エラーがないことを確かめます
+- 足す行には、`name`、`source`、`description` の3つを書きます。プラグインのリポジトリは、一番上に `.claude-plugin/plugin.json` を置きます
+
+  ```json
+  {
+    "name": "（プラグインの名前）",
+    "source": { "source": "url", "url": "https://github.com/mg1986jp/（リポジトリ）.git" },
+    "description": "（プラグインの plugin.json の description と同じ文）"
+  }
+  ```
+
+- **source**：`"github"` ではなく `"url"` にして、https の `.git` の URL で指します
+  - 理由：`"github"` だと、Claude Code は SSH で取りに行きます。そのため、SSH の鍵がない人は、Claude Code の中で入れるときと更新するときに失敗します。公開のリポジトリは、https ならログインなしで誰でも取れるので、`"url"` と https で指せば、誰でも入れられます
+- **version**：各プラグインのリポジトリの `.claude-plugin/plugin.json` にだけ書き、一覧には書きません。版を上げるときも、このリポジトリは触りません（両方に書くと `plugin.json` の版が使われ、`claude plugin validate` が警告を出します）
+- **名前**：プラグインの名前は `claude-` で始めません（`claude plugin validate` がエラーにする、予約の名前です）。一覧の `name` は、プラグインの `plugin.json` の `name` と同じにします
+- **説明の文**：一覧の `description` には、プラグインの `plugin.json` の `description` と同じ文を書きます。入れる前の一覧の画面には、一覧に書いた項目だけが出ます（Claude Code は、ほかのリポジトリの `plugin.json` を、入れるときに初めて読みます）
+- **確かめ**：PR を作る前に、このリポジトリの一番上で次の2つを実行します
 
   ```bash
   claude plugin validate .
+  git ls-remote https://github.com/mg1986jp/（リポジトリ）.git
   ```
 
-  `claude plugin validate` は、ほかのリポジトリを読みに行きません。`repo` の打ち間違いは、入れるときに初めて分かるので、足したプラグインを一度入れて確かめます
+  - 1行目で、エラーがないことを確かめます。`claude plugin validate` は、ほかのリポジトリを読みに行きません
+  - 2行目で、ログインを聞かれずに `HEAD` と `refs/heads/main` が出ることを確かめます。出なければ、`url` の打ち間違いか、リポジトリが公開になっていません
+  - merge したあとに、足したプラグインを一度入れて確かめます
