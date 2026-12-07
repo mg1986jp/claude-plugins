@@ -6,7 +6,6 @@ mg1986jp が作った Claude Code のプラグインの一覧（マーケット�
 
 - 一覧は、プラグインの名前と、そのプラグインのリポジトリ（GitHub の `owner/repo`）を並べたものです
 - プラグインを入れると、Claude Code が、一覧に書いたプラグインのリポジトリを clone します。プラグインの版（`plugin.json` の `version`）、issue、PR、テストは、それぞれのリポジトリにあります
-- 非公開のプラグインも、一覧に名前と置き場所が見えます。中身は非公開のリポジトリにあるので、そのリポジトリを読めない人は入れられません。入れられないのはそのプラグインだけで、ほかのプラグインは入れられます
 
 ## 入れ方
 
@@ -21,16 +20,13 @@ claude plugin install voice-reply@mg1986jp
 - 2行目で、プラグインを入れます。`voice-reply` のところを、下の「プラグインの一覧」の名前に変えると、ほかのプラグインを入れられます
 - Claude Code のセッションの中では、`/plugin marketplace add mg1986jp/claude-plugins` と `/plugin install voice-reply@mg1986jp` を順に実行します
 - **実行結果**：次に起動した Claude Code から、そのプラグインが使えます。起動中のセッションで使うときは、`/reload-plugins` を実行します
-- **うまくいかないとき**：`Failed to clone repository` と `Repository not found` が出るときは、そのプラグインのリポジトリを、その PC から読めていません
-  - 公開のプラグインなら、`owner/repo` の打ち間違いか、GitHub につながらないことが考えられます
-  - 非公開のプラグインは、そのリポジトリを読めるアカウントの PC でだけ入れられます。読めるのに失敗するときは、git がパスワードを聞かずに clone できるようにします（`gh auth login` のあとに `gh auth setup-git`、または SSH の鍵を ssh-agent に入れる）。Claude Code は、プラグインを clone するときにパスワードを聞きません
+- **うまくいかないとき**：`Failed to clone repository` と `Repository not found` が出るときは、そのプラグインのリポジトリを、その PC から読めていません。一覧の `repo` の打ち間違いか、GitHub につながらないことが考えられます。GitHub につながることを確かめてから、もう一度2行目を実行してください
 
 ## プラグインの一覧
 
-| 名前 | 何をするか | リポジトリ | 公開 |
-| :- | :- | :- | :- |
-| `voice-reply` | Claude Code の返事を声で読み上げる（選んだ声の読み上げエンジン（AivisSpeech Engine、VOICEVOX ENGINE）が動いていればその声、なければ OS 標準の声） | [mg1986jp/claude-voice-reply](https://github.com/mg1986jp/claude-voice-reply) | 公開 |
-| `voice-reply-dev` | claude-voice-reply の開発でだけ使う、公開しないスキル（読み上げエンジンの新しい版と、版を上げる自動の仕組みの様子を調べて報告する） | mg1986jp/claude-voice-reply-private | 非公開 |
+| 名前 | 何をするか | リポジトリ |
+| :- | :- | :- |
+| `voice-reply` | Claude Code の返事を声で読み上げる（選んだ声の読み上げエンジン（AivisSpeech Engine、VOICEVOX ENGINE）が動いていればその声、なければ OS 標準の声） | [mg1986jp/claude-voice-reply](https://github.com/mg1986jp/claude-voice-reply) |
 
 ## 更新の仕方
 
