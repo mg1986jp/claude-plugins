@@ -4,7 +4,7 @@ mg1986jp が作った Claude Code のプラグインの一覧（マーケット�
 
 ## 仕組み
 
-- 一覧は、プラグインの名前と、そのプラグインのリポジトリを並べたものです
+- 一覧（`.claude-plugin/marketplace.json` の `plugins`）は、プラグインの名前、説明、そのプラグインのリポジトリを並べたものです
 - プラグインを入れると、Claude Code が、一覧に書いたプラグインのリポジトリから取ってきます。不具合や要望は、それぞれのプラグインのリポジトリの issue に書いてください
 
 ## 一覧の登録
@@ -18,13 +18,7 @@ claude plugin marketplace add mg1986jp/claude-plugins
 - このリポジトリを、マーケットプレイス `mg1986jp` として登録します。PC ごとに1回だけです
 - Claude Code のセッションの中では、`/plugin marketplace add mg1986jp/claude-plugins` を実行します
 
-プラグインの入れ方と使い方は、下の表からそれぞれのリポジトリの README を見てください。
-
-## プラグインの一覧
-
-| 名前 | 何をするか | リポジトリ |
-| :- | :- | :- |
-| `voice-reply` | Claude Code の返事を声で読み上げる（選んだ声の読み上げエンジン（AivisSpeech Engine、VOICEVOX ENGINE）が動いていればその声、なければ OS 標準の声） | [mg1986jp/claude-voice-reply](https://github.com/mg1986jp/claude-voice-reply) |
+入れられるプラグインは、[`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json) の `plugins` にあります。プラグインの入れ方と使い方は、それぞれのプラグインのリポジトリの README を見てください。
 
 ## 一覧の更新
 
