@@ -1,7 +1,5 @@
 # claude-plugins の決まり
 
-マーケットプレイス `mg1986jp` の一覧（`.claude-plugin/marketplace.json`）を置く公開のリポジトリ。
-
 - README.md には、使う人向けの一覧の登録と更新だけを書く。プラグインごとの入れ方と使い方は、それぞれのプラグインのリポジトリの README に書く
 
 ## 一覧に行を足すとき
