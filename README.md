@@ -20,7 +20,7 @@ claude plugin install voice-reply@mg1986jp
 - 2行目で、プラグインを入れます。`voice-reply` のところを、下の「プラグインの一覧」の名前に変えると、ほかのプラグインを入れられます
 - Claude Code のセッションの中では、`/plugin marketplace add mg1986jp/claude-plugins` と `/plugin install voice-reply@mg1986jp` を順に実行します
 - **実行結果**：次に起動した Claude Code から、そのプラグインが使えます。起動中のセッションで使うときは、`/reload-plugins` を実行します
-- **うまくいかないとき**：`Failed to clone repository` と `Repository not found` が出るときは、そのプラグインのリポジトリを、その PC から読めていません。GitHub につながることを確かめてから、もう一度2行目を実行してください。それでも出るときは、このリポジトリの issue で知らせてください
+- **うまくいかないとき**：入れるときにエラーが出て入らなかったときは、GitHub につながることを確かめてから、もう一度2行目を実行してください。それでも入らないときは、このリポジトリの issue で知らせてください
 
 ## プラグインの一覧
 
