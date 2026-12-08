@@ -4,8 +4,8 @@ mg1986jp が作った Claude Code のプラグインの一覧（マーケット�
 
 ## 仕組み
 
-- 一覧は、プラグインの名前と、そのプラグインのリポジトリ（https の URL）を並べたものです
-- プラグインを入れると、Claude Code が、一覧に書いたプラグインのリポジトリを clone します。プラグインの版（`plugin.json` の `version`）、issue、PR、テストは、それぞれのリポジトリにあります
+- 一覧は、プラグインの名前と、そのプラグインのリポジトリを並べたものです
+- プラグインを入れると、Claude Code が、一覧に書いたプラグインのリポジトリから取ってきます。不具合や要望は、それぞれのプラグインのリポジトリの issue に書いてください
 
 ## 入れ方
 
@@ -20,7 +20,7 @@ claude plugin install voice-reply@mg1986jp
 - 2行目で、プラグインを入れます。`voice-reply` のところを、下の「プラグインの一覧」の名前に変えると、ほかのプラグインを入れられます
 - Claude Code のセッションの中では、`/plugin marketplace add mg1986jp/claude-plugins` と `/plugin install voice-reply@mg1986jp` を順に実行します
 - **実行結果**：次に起動した Claude Code から、そのプラグインが使えます。起動中のセッションで使うときは、`/reload-plugins` を実行します
-- **うまくいかないとき**：`Failed to clone repository` と `Repository not found` が出るときは、そのプラグインのリポジトリを、その PC から読めていません。一覧の `url` の打ち間違いか、GitHub につながらないことが考えられます。GitHub につながることを確かめてから、もう一度2行目を実行してください
+- **うまくいかないとき**：`Failed to clone repository` と `Repository not found` が出るときは、そのプラグインのリポジトリを、その PC から読めていません。GitHub につながることを確かめてから、もう一度2行目を実行してください。それでも出るときは、このリポジトリの issue で知らせてください
 
 ## プラグインの一覧
 
@@ -39,5 +39,5 @@ claude plugin update voice-reply@mg1986jp
 
 - 1行目で一覧を新しくし、2行目でプラグインを新しい版にします
 - **実行結果**：次に起動した Claude Code から、新しい版が使えます。起動中のセッションでは、`/reload-plugins` を実行します
-- **新しい版が届かないとき**：`is already at the latest version` と出るときは、そのプラグインの `plugin.json` の版が上がっていません。Claude Code は、プラグインの版が変わったときだけ更新します
+- **新しい版が届かないとき**：`is already at the latest version` と出るときは、入っているものがすでに一番新しい版です。そのまま使えます
 - **自動の更新**：公式のもの以外のマーケットプレイスは、初めは自動で更新されません。自動で更新したいときは、Claude Code の `/plugin` の Marketplaces で、`mg1986jp` の自動の更新をオンにします

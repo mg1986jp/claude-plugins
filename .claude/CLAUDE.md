@@ -20,6 +20,7 @@
 - **source**：`"github"` ではなく `"url"` にして、https の `.git` の URL で指す（#1。2026-12-07 に持ち主と決めた）
   - 理由：`"github"` だと、Claude Code は SSH で取りに行く。そのため、SSH の鍵がない人は、Claude Code の中で入れるときと更新するときに失敗する。公開のリポジトリは、https ならログインなしで誰でも取れるので、`"url"` と https で指せば、誰でも入れられる
 - **version**：各プラグインのリポジトリの `.claude-plugin/plugin.json` にだけ書き、一覧には書かない。版を上げるときも、このリポジトリは触らない（両方に書くと `plugin.json` の版が使われ、`claude plugin validate` が警告を出す）
+  - プラグインを直して使う人に届けるときは、プラグインのリポジトリで `plugin.json` の `version` を上げる。Claude Code は、プラグインの版が変わったときだけ更新する。版を上げずに push すると、使う人が更新しても `is already at the latest version` と出て、新しい中身は届かない
 - **名前**：プラグインの名前は `claude-` で始めない（`claude plugin validate` がエラーにする、予約の名前）。一覧の `name` は、プラグインの `plugin.json` の `name` と同じにする
 - **説明の文**：一覧の `description` には、プラグインの `plugin.json` の `description` と同じ文を書く。入れる前の一覧の画面には、一覧に書いた項目だけが出る（Claude Code は、ほかのリポジトリの `plugin.json` を、入れるときに初めて読む）
 - **確かめ**：PR を作る前に、このリポジトリの一番上で次の3つを実行する
