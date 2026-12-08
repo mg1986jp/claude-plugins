@@ -1,0 +1,12 @@
+# OS が作るファイル（Mac の Finder と、Windows のエクスプローラー）
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# エディターと IDE の設定（PC ごとのもの）
+.idea/
+.vscode/
+*.swp
+
+# Claude Code の、その PC だけの設定
+.claude/settings.local.json
