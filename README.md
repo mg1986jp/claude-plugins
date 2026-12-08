@@ -7,20 +7,18 @@ mg1986jp が作った Claude Code のプラグインの一覧（マーケット�
 - 一覧は、プラグインの名前と、そのプラグインのリポジトリを並べたものです
 - プラグインを入れると、Claude Code が、一覧に書いたプラグインのリポジトリから取ってきます。不具合や要望は、それぞれのプラグインのリポジトリの issue に書いてください
 
-## 入れ方
+## 一覧の登録
 
-ターミナルで、次の2つを順に実行します（Mac と Windows で同じです）。
+ターミナルで、次の1行を実行します（Mac と Windows で同じです）。
 
 ```bash
 claude plugin marketplace add mg1986jp/claude-plugins
-claude plugin install voice-reply@mg1986jp
 ```
 
-- 1行目で、このリポジトリをマーケットプレイス `mg1986jp` として登録します。PC ごとに1回だけです
-- 2行目で、プラグインを入れます。`voice-reply` のところを、下の「プラグインの一覧」の名前に変えると、ほかのプラグインを入れられます
-- Claude Code のセッションの中では、`/plugin marketplace add mg1986jp/claude-plugins` と `/plugin install voice-reply@mg1986jp` を順に実行します
-- **実行結果**：次に起動した Claude Code から、そのプラグインが使えます。起動中のセッションで使うときは、`/reload-plugins` を実行します
-- **うまくいかないとき**：入れるときにエラーが出て入らなかったときは、GitHub につながることを確かめてから、もう一度2行目を実行してください。それでも入らないときは、このリポジトリの issue で知らせてください
+- このリポジトリを、マーケットプレイス `mg1986jp` として登録します。PC ごとに1回だけです
+- Claude Code のセッションの中では、`/plugin marketplace add mg1986jp/claude-plugins` を実行します
+
+プラグインの入れ方と使い方は、下の表からそれぞれのリポジトリの README を見てください。
 
 ## プラグインの一覧
 
@@ -28,16 +26,13 @@ claude plugin install voice-reply@mg1986jp
 | :- | :- | :- |
 | `voice-reply` | Claude Code の返事を声で読み上げる（選んだ声の読み上げエンジン（AivisSpeech Engine、VOICEVOX ENGINE）が動いていればその声、なければ OS 標準の声） | [mg1986jp/claude-voice-reply](https://github.com/mg1986jp/claude-voice-reply) |
 
-## 更新の仕方
+## 一覧の更新
 
-プラグインの新しい版が出たら、各 PC で次の2つを順に実行します（`voice-reply` のところは、更新するプラグインの名前）。
+ターミナルで、次の1行を実行します（Mac と Windows で同じです）。
 
 ```bash
 claude plugin marketplace update mg1986jp
-claude plugin update voice-reply@mg1986jp
 ```
 
-- 1行目で一覧を新しくし、2行目でプラグインを新しい版にします
-- **実行結果**：次に起動した Claude Code から、新しい版が使えます。起動中のセッションでは、`/reload-plugins` を実行します
-- **新しい版が届かないとき**：`is already at the latest version` と出るときは、入っているものがすでに一番新しい版です。そのまま使えます
+- 一覧を新しくすると、新しく足したプラグインが選べるようになります
 - **自動の更新**：公式のもの以外のマーケットプレイスは、初めは自動で更新されません。自動で更新したいときは、Claude Code の `/plugin` の Marketplaces で、`mg1986jp` の自動の更新をオンにします
